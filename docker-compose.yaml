@@ -1,5 +1,20 @@
 version: '3.7'
 services:
+  haproxy:
+    build:
+      context: haproxy/
+      dockerfile: Dockerfile
+    ports:
+    - "80:80"
+    - "443:443"
+    volumes:
+    - ./haproxy/certs:/etc/haproxy/certs:ro
+    networks:
+    - mynetwork
+    depends_on:
+    - frontend-node
+    - backend-python
+
   backend-python:
     build: 
       context: backend-python/
